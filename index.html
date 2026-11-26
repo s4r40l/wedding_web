@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestra Boda</title>
+
+    <!-- Enlace a tu archivo CSS externo -->
+    <link rel="stylesheet" href="style.css" id="theme-style">
+
+    <!-- Google Fonts y FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navegación -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">J & S</a>
+            <ul class="nav-links">
+                <li><a href="#historia">Nuestra Historia</a></li>
+                <li><a href="#informacion">Información</a></li>
+                <li><a href="#galeria">Galería</a></li>
+                <li><a href="#detalles">Detalles</a></li>
+                <li><a href="#rsvp" class="btn-nav">RSVP</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Cabecera / Hero -->
+    <header class="hero">
+        <div class="hero-content">
+            <span class="subtitle">¡Nos casamos!</span>
+            <h1>Jehú & Sara</h1>
+            <p class="date">18 de Marzo de 2028</p>
+            
+            <!-- Cuenta Atrás -->
+            <div class="countdown-container" id="countdown">
+                <div class="countdown-item"><span id="days">00</span><span class="label">Días</span></div>
+                <div class="countdown-item"><span id="hours">00</span><span class="label">Horas</span></div>
+                <div class="countdown-item"><span id="minutes">00</span><span class="label">Min</span></div>
+                <div class="countdown-item"><span id="seconds">00</span><span class="label">Seg</span></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sección: Nuestra Historia -->
+    <section id="historia" class="section">
+        <div class="container">
+            <h2>Nuestra Historia</h2>
+            <p class="section-desc">Un recorrido por los momentos que nos trajeron hasta aquí</p>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">Octubre 2021</div>
+                    <div class="timeline-content">
+                        <h3>El primer café</h3>
+                        <p>Una cafetería lluviosa en el centro y una conversación de tres horas que se pasó volando.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">Agosto 2023</div>
+                    <div class="timeline-content">
+                        <h3>Nuestra primera aventura</h3>
+                        <p>Mochila al hombro recorriendo la costa de Amalfi. Ahí supe que éramos equipo para todo.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">Diciembre 2025</div>
+                    <div class="timeline-content">
+                        <h3>¡Sí, quiero!</h3>
+                        <p>Bajo las estrellas en nuestra escapada favorita a la montaña. ¡El momento más feliz!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección: Información del Evento -->
+    <section id="informacion" class="section bg-light">
+        <div class="container">
+            <h2>Cuándo y Dónde</h2>
+            <p class="section-desc">Todo lo que necesitas saber para no perderte detalle</p>
+            
+            <div class="cards-grid">
+
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-dress-and-t-shirt"></i></div>
+                    <h3>Dresscode</h3>
+                    <p> Queremos que estéis cómodos y os vistáis a vuestro estilo, pero pedimos que evitéis el 
+                        color blanco y parecidos.
+                        <br>
+                        <br>
+                        Si queréis una idea: Nos encantan los colores vivos y los estampados divertidos
+                    </p>
+                    <a href="https://maps.google.com" target="_blank" class="map-link">Ver en Mapa</a>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-ring"></i></div>
+                    <h3>La Ceremonia</h3>
+                    <p class="time"><i class="fa-regular fa-clock"></i> 12:30 PM</p>
+                    <p class="location"><i class="fa-solid fa-location-dot"></i> Ermita de San Juan, Rústica</p>
+                    <a href="https://maps.google.com" target="_blank" class="map-link">Ver en Mapa</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-champagne-glasses"></i></div>
+                    <h3>El Banquete & Fiesta</h3>
+                    <p class="time"><i class="fa-regular fa-clock"></i> 15:00 PM</p>
+                    <p class="location"><i class="fa-solid fa-location-dot"></i> Finca El Olivar, Madrid</p>
+                    <a href="https://maps.google.com" target="_blank" class="map-link">Ver en Mapa</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección: Galería -->
+    <section id="galeria" class="section">
+        <div class="container">
+            <h2>Momentos Juntos</h2>
+            <p class="section-desc">Algunos instantes de nuestra historia en imágenes</p>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">Foto 1</div>
+                <div class="gallery-item">Foto 2</div>
+                <div class="gallery-item">Foto 3</div>
+                <div class="gallery-item">Foto 4</div>
+            </div>
+        </div>
+    </section>
+
+<!-- Sección: Regalos / Detalles -->
+    <section id="detalles" class="section bg-light">
+        <div class="container text-center">
+            <h2>Detalles</h2>
+            <p class="section-desc">
+                Que vengáis ya es un regalo para nosotros, y recordar ¡os estamos invitando!
+                <br>
+                Pero los que deseéis y, sobre todo, podáis, hablar con Noemí o Melania para hacernos un detalle ❤️
+            </p>
+            
+            <!-- Contenedor de 3 Tarjetas -->
+            <div class="cards-grid">
+                
+                <!-- Tarjeta 1: Cuenta Bancaria (Oculta por defecto) -->
+                <div class="card gift-card">
+                    <div class="card-icon"><i class="fa-solid fa-piggy-bank"></i></div>
+                    <h3>Luna de Miel</h3>
+                    <p>¿Prefieres hacernos una transferencia?</p>
+                    
+                    <!-- Botón para revelar -->
+                    <button class="btn-primary" id="revealIbanBtn">Ver Número de Cuenta</button>
+                    
+                    <!-- Contenedor oculto del IBAN -->
+                    <div id="ibanContainer" class="hidden-iban">
+                        <p class="iban-text" id="ibanText">ES91 2100 0000 1234 5678 9012</p>
+                        <button class="btn-secondary" id="copyIbanBtn">Copiar IBAN</button>
+                        <span id="copyFeedback" class="feedback">¡Copiado al portapapeles!</span>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2: Noemí -->
+                <div class="card gift-card">
+                    <div class="card-icon"><i class="fa-solid fa-phone"></i></div>
+                    <h3>Noemí</h3>
+                    <p>Para cualquier consulta o detalle</p>
+                    <a href="tel:+34600000000" class="btn-primary contact-btn">
+                        <i class="fa-solid fa-phone-flip"></i> Llamar a Noemí
+                    </a>
+                </div>
+
+                <!-- Tarjeta 3: Melania -->
+                <div class="card gift-card">
+                    <div class="card-icon"><i class="fa-solid fa-phone"></i></div>
+                    <h3>Melania</h3>
+                    <p>Para cualquier consulta o detalle</p>
+                    <a href="tel:+34600000000" class="btn-primary contact-btn">
+                        <i class="fa-solid fa-phone-flip"></i> Llamar a Melania
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección: RSVP (Confirmación) -->
+    <section id="rsvp" class="section">
+        <div class="container">
+            <h2>Confirmación de Asistencia</h2>
+            <p class="section-desc">Por favor, confirma tu asistencia antes del 1 de agosto de 2027</p>
+            
+            <form id="rsvpForm" class="rsvp-form">
+                <div class="form-group">
+                    <label for="nombre">Nombre y Apellidos</label>
+                    <input type="text" id="nombre" required placeholder="Ej. María García y Acompañante">
+                </div>
+                
+                <div class="form-group">
+                    <label for="asistencia">¿Nos acompañarás?</label>
+                    <select id="asistencia" required>
+                        <option value="">Selecciona una opción</option>
+                        <option value="si">¡Sí, ahí estaré con ilusión!</option>
+                        <option value="no">Lo siento mucho, no podré asistir</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="menu">Restricciones Alimentarias / Alergias</label>
+                    <input type="text" id="menu" placeholder="Ej. Vegetariano, celíaco, ninguna...">
+                </div>
+                
+                <div class="form-group">
+                    <label for="cancion">¿Qué canción no puede faltar en la fiesta?</label>
+                    <input type="text" id="cancion" placeholder="Artista y título">
+                </div>
+                
+                <button type="submit" class="btn-submit">Enviar Confirmación</button>
+                <div id="formSuccess" class="form-success hidden">¡Gracias por confirmar! Hemos registrado tu respuesta.</div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Jehú & Sara · 2028</p>
+    </footer>
+
+    <!-- Archivo JS externo -->
+    <script src="script.js"></script>
+</body>
+</html>
