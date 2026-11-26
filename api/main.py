@@ -5,8 +5,8 @@ import requests
 
 app = Flask(__name__)
 
-NOTION_TOKEN = os.environ.get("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", "")
-DATABASE_ID = os.environ.get("9f86f1e802f74729875cacb2608154c9", "")
+NOTION_TOKEN = os.environ.get("NOTION_TOKEN", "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")
+DATABASE_ID = os.environ.get("NOTION_DATABASE_ID", "9f86f1e802f74729875cacb2608154c9")
 
 NOTION_HEADERS = {
     "Authorization": f"Bearer {NOTION_TOKEN}",
@@ -14,7 +14,6 @@ NOTION_HEADERS = {
     "Content-Type": "application/json",
 }
 
-# Ajusta estos textos si en tu columna "Estado" de Notion tienen otro nombre exacto
 ESTADO_CONFIRMADO = "Confirmado"
 ESTADO_RECHAZADO = "No asiste"
 
@@ -89,9 +88,8 @@ def procesar_rsvp():
         "Condiciones": {"multi_select": parsear_condiciones(menu)},
     }
 
-    # Si creas una columna tipo Text llamada "Canción" en Notion, descomenta estas 3 líneas:
-    # if cancion:
-    #     properties["Canción"] = {"rich_text": [{"text": {"content": cancion}}]}
+    if cancion:
+        properties["Canción"] = {"rich_text": [{"text": {"content": cancion}}]}
 
     try:
         existente = buscar_invitado(nombre)
