@@ -5,8 +5,8 @@ import requests
 
 app = Flask(__name__)
 
-NOTION_TOKEN = os.environ.get("NOTION_TOKEN", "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")
-DATABASE_ID = os.environ.get("DATABASE_ID", "9f86f1e802f74729875cacb2608154c9")
+NOTION_TOKEN = os.environ.get("NOTION_TOKEN", "")
+DATABASE_ID = os.environ.get("DATABASE_ID", "")
 
 NOTION_HEADERS = {
     "Authorization": f"Bearer {NOTION_TOKEN}",
@@ -69,14 +69,13 @@ def buscar_invitado(nombre: str) -> dict | None:
 def procesar_rsvp():
     if not NOTION_TOKEN or not DATABASE_ID:
         return jsonify({
-            "error": "Faltan configurar NOTION_TOKEN o NOTION_DATABASE_ID en el entorno"
+            "error": "Faltan configurar NOTION_TOKEN o DATABASE_ID en el entorno"
         }), 500
 
     datos = request.get_json(silent=True) or {}
     nombre = (datos.get("nombre") or "").strip()
     asistencia = (datos.get("asistencia") or "").strip().lower()
     menu = (datos.get("menu") or "").strip()
-    cancion = (datos.get("cancion") or "").strip()
 
     if not nombre:
         return jsonify({"error": "El nombre es obligatorio"}), 400
@@ -84,12 +83,9 @@ def procesar_rsvp():
     estado_notion = ESTADO_CONFIRMADO if asistencia == "si" else ESTADO_RECHAZADO
 
     properties = {
-        "Estado": {"status": {"name": estado_notion}},
+        "Estado": {"select": {"name": estado_notion}},
         "Condiciones": {"multi_select": parsear_condiciones(menu)},
     }
-
-    if cancion:
-        properties["Canción"] = {"rich_text": [{"text": {"content": cancion}}]}
 
     try:
         existente = buscar_invitado(nombre)
