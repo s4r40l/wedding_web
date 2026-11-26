@@ -70,11 +70,14 @@ document.addEventListener('DOMContentLoaded', () => {
         rsvpForm.addEventListener('submit', async (e) => {
             e.preventDefault();
 
+            const condicionesMarcadas = Array.from(
+                document.querySelectorAll('input[name="condiciones"]:checked')
+            ).map(cb => cb.value);
+
             const payload = {
                 nombre: document.getElementById('nombre').value.trim(),
                 asistencia: document.getElementById('asistencia').value,
-                menu: document.getElementById('menu').value.trim(),
-                cancion: document.getElementById('cancion').value.trim()
+                menu: condicionesMarcadas.join(', ')
             };
 
             if (submitBtn) submitBtn.disabled = true;
