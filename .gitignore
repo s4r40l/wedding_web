@@ -1,0 +1,22 @@
+# Variables de entorno y secretos locales
+.env
+.env.*
+
+# Entornos virtuales de Python
+.venv/
+venv/
+env/
+
+# Caché y compilados de Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Carpeta local generada por Vercel
+.vercel/
+
+# Editores y sistema operativo
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
