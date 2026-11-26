@@ -1,0 +1,111 @@
+document.addEventListener('DOMContentLoaded', () => {
+    // --- CUENTA ATRÁS ---
+    const weddingDate = new Date('2027-09-18T12:30:00').getTime();
+
+    function updateCountdown() {
+        const now = new Date().getTime();
+        const gap = weddingDate - now;
+
+        const daysEl = document.getElementById('days');
+        const hoursEl = document.getElementById('hours');
+        const minutesEl = document.getElementById('minutes');
+        const secondsEl = document.getElementById('seconds');
+
+        if (gap <= 0) {
+            if (daysEl && hoursEl && minutesEl && secondsEl) {
+                daysEl.innerText = '00';
+                hoursEl.innerText = '00';
+                minutesEl.innerText = '00';
+                secondsEl.innerText = '00';
+            }
+            return;
+        }
+
+        const second = 1000;
+        const minute = second * 60;
+        const hour = minute * 60;
+        const day = hour * 24;
+
+        const d = Math.floor(gap / day);
+        const h = Math.floor((gap % day) / hour);
+        const m = Math.floor((gap % hour) / minute);
+        const s = Math.floor((gap % minute) / second);
+
+        if (daysEl && hoursEl && minutesEl && secondsEl) {
+            daysEl.innerText = d < 10 ? '0' + d : d;
+            hoursEl.innerText = h < 10 ? '0' + h : h;
+            minutesEl.innerText = m < 10 ? '0' + m : m;
+            secondsEl.innerText = s < 10 ? '0' + s : s;
+        }
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // --- COPIAR IBAN ---
+    const copyBtn = document.getElementById('copyIbanBtn');
+    const ibanText = document.getElementById('ibanText');
+    const feedback = document.getElementById('copyFeedback');
+
+    if (copyBtn && ibanText) {
+        copyBtn.addEventListener('click', () => {
+            navigator.clipboard.writeText(ibanText.innerText.trim()).then(() => {
+                if (feedback) {
+                    feedback.classList.add('show');
+                    setTimeout(() => {
+                        feedback.classList.remove('show');
+                    }, 3000);
+                }
+            });
+        });
+    }
+
+    // --- FORMULARIO RSVP ---
+    const rsvpForm = document.getElementById('rsvpForm');
+    const formSuccess = document.getElementById('formSuccess');
+
+    if (rsvpForm) {
+        const submitBtn = rsvpForm.querySelector('button[type="submit"]');
+
+        rsvpForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const payload = {
+                nombre: document.getElementById('nombre').value.trim(),
+                asistencia: document.getElementById('asistencia').value,
+                menu: document.getElementById('menu').value.trim(),
+                cancion: document.getElementById('cancion').value.trim()
+            };
+
+            if (submitBtn) submitBtn.disabled = true;
+
+            try {
+                const response = await fetch('/api/rsvp', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error('Error en la respuesta del servidor');
+                }
+
+                rsvpForm.reset();
+                if (formSuccess) {
+                    formSuccess.textContent = '¡Gracias por confirmar! Hemos registrado tu respuesta.';
+                    formSuccess.classList.remove('hidden');
+                    setTimeout(() => {
+                        formSuccess.classList.add('hidden');
+                    }, 5000);
+                }
+            } catch (error) {
+                if (formSuccess) {
+                    formSuccess.textContent = 'No se pudo guardar tu confirmación. Inténtalo de nuevo.';
+                    formSuccess.classList.remove('hidden');
+                }
+            } finally {
+                if (submitBtn) submitBtn.disabled = false;
+            }
+        });
+    }
+});
