@@ -5,7 +5,7 @@ import requests
 
 app = Flask(__name__)
 
-NOTION_TOKEN = os.environ.get("NOTION_TOKEN", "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")
+NOTION_TOKEN = os.environ.get("NOTION_TOKEN", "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")
 DATABASE_ID = os.environ.get("NOTION_DATABASE_ID", "9f86f1e802f74729875cacb2608154c9")
 
 NOTION_HEADERS = {
