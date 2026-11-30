@@ -60,6 +60,7 @@ h1, h2, h3 {
 .section-desc {
     text-align: center;
     color: var(--text-muted);
+    margin-top: 0.75rem;
     margin-bottom: 3rem;
     font-size: 1.05rem;
 }
@@ -236,7 +237,7 @@ h1, h2, h3 {
     font-size: 0.95rem;
 }
 
-/* Cards Grid (Detalles) */
+/* Cards Grid (Información) */
 .cards-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -244,6 +245,9 @@ h1, h2, h3 {
 }
 
 .card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     background: var(--card-bg);
     padding: 3rem 2rem;
     border-radius: 12px;
@@ -277,15 +281,24 @@ h1, h2, h3 {
 
 .map-link {
     display: inline-block;
-    margin-top: 1.5rem;
+    margin-top: auto;
+    padding-top: 1.5rem;
+    padding-bottom: 2px;
     color: var(--primary-color);
     font-weight: 500;
     text-decoration: none;
     border-bottom: 1px solid currentColor;
-    padding-bottom: 2px;
+}
+
+#sangrado {
+    text-align: justify;
 }
 
 /* Gallery */
+#galeria h2 {
+    margin-bottom: 2rem;
+}
+
 .gallery-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -402,7 +415,6 @@ h1, h2, h3 {
 }
 
 /* RSVP Form */
-
 .checkbox-group {
     display: flex;
     flex-direction: column;

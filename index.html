@@ -1,13 +1,17 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nuestra Boda</title>
+    <title>Jehú & Sara</title>
+    <meta name="description" content="Página informativa de la boda de Jehú y Sara" />
+    <meta name="author" content="Sara Oliva" />
+    <meta name="copyright" content=" Sara Oliva 2026 " />
+    <meta name="robots" content="index, follow" />
 
-    <!-- Enlace a tu archivo CSS externo -->
+    <!-- ENLACES CSS Y JS EXTERNOS -->
     <link rel="stylesheet" href="style.css" id="theme-style">
-    <!-- Enlace a tu archivo JS externo -->
     <script src="index.js" defer></script>
 
     <!-- Google Fonts y FontAwesome -->
@@ -24,10 +28,10 @@
             <a href="#" class="logo">J & S</a>
             <ul class="nav-links">
                 <li><a href="#historia">Nuestra Historia</a></li>
-                <li><a href="#informacion">Información</a></li>
+                <li><a href="#informacion">Información del evento</a></li>
                 <li><a href="#galeria">Galería</a></li>
                 <li><a href="#detalles">Detalles</a></li>
-                <li><a href="#rsvp" class="btn-nav">RSVP</a></li>
+                <li><a href="#rsvp" class="btn-nav">Confirmaciones</a></li>
             </ul>
         </div>
     </nav>
@@ -58,26 +62,26 @@
             <div class="timeline">
                 <div class="timeline-item">
                     <div class="timeline-dot"></div>
-                    <div class="timeline-date">Octubre 2021</div>
+                    <div class="timeline-date">Octubre 2025</div>
                     <div class="timeline-content">
-                        <h3>El primer café</h3>
-                        <p>Una cafetería lluviosa en el centro y una conversación de tres horas que se pasó volando.</p>
+                        <h3>LDC Juntos</h3>
+                        <p>Trabajamos juntos como voluntarios en la construcción del Salón de Verges por varios meses, empezamos a fijarnos el uno en el otro</p>
                     </div>
                 </div>
                 <div class="timeline-item">
                     <div class="timeline-dot"></div>
-                    <div class="timeline-date">Agosto 2023</div>
+                    <div class="timeline-date">Marzo 2026</div>
                     <div class="timeline-content">
-                        <h3>Nuestra primera aventura</h3>
-                        <p>Mochila al hombro recorriendo la costa de Amalfi. Ahí supe que éramos equipo para todo.</p>
+                        <h3>Formalización</h3>
+                        <p>Después de varios meses de ser amigos cercanos y conocernos en grupo, Jehú se declaró</p>
                     </div>
                 </div>
                 <div class="timeline-item">
                     <div class="timeline-dot"></div>
-                    <div class="timeline-date">Diciembre 2025</div>
+                    <div class="timeline-date">Junio 2027</div>
                     <div class="timeline-content">
                         <h3>¡Sí, quiero!</h3>
-                        <p>Bajo las estrellas en nuestra escapada favorita a la montaña. ¡El momento más feliz!</p>
+                        <p>Un momento inolvidable para los dos</p>
                     </div>
                 </div>
             </div>
@@ -95,29 +99,25 @@
                 <div class="card">
                     <div class="card-icon"><i class="fa-solid fa-dress-and-t-shirt"></i></div>
                     <h3>Dresscode</h3>
-                    <p> Queremos que estéis cómodos y os vistáis a vuestro estilo, pero pedimos que evitéis el 
+                    <p id="sangrado"> Queremos que estéis cómodos y os vistáis a vuestro estilo, pero pedimos que evitéis el 
                         color blanco y parecidos.
-                        <br>
-                        <br>
-                        Si queréis una idea: Nos encantan los colores vivos y los estampados divertidos
                     </p>
-                    <a href="https://maps.google.com" target="_blank" class="map-link">Ver en Mapa</a>
                 </div>
 
                 <div class="card">
                     <div class="card-icon"><i class="fa-solid fa-ring"></i></div>
                     <h3>La Ceremonia</h3>
-                    <p class="time"><i class="fa-regular fa-clock"></i> 12:30 PM</p>
-                    <p class="location"><i class="fa-solid fa-location-dot"></i> Ermita de San Juan, Rústica</p>
-                    <a href="https://maps.google.com" target="_blank" class="map-link">Ver en Mapa</a>
+                    <p class="time"><i class="fa-regular fa-clock"></i> 16:00 PM</p>
+                    <p class="location"><i class="fa-solid fa-location-dot"></i> Sala del Regne dels Testimonis de Jehovà, Girona</p>
+                    <a href="https://maps.app.goo.gl/wE3eypejFvJTLcCW9" target="_blank" class="map-link">Ver en el Mapa</a>
                 </div>
                 
                 <div class="card">
                     <div class="card-icon"><i class="fa-solid fa-champagne-glasses"></i></div>
-                    <h3>El Banquete & Fiesta</h3>
-                    <p class="time"><i class="fa-regular fa-clock"></i> 15:00 PM</p>
-                    <p class="location"><i class="fa-solid fa-location-dot"></i> Finca El Olivar, Madrid</p>
-                    <a href="https://maps.google.com" target="_blank" class="map-link">Ver en Mapa</a>
+                    <h3>Cena</h3>
+                    <p class="time"><i class="fa-regular fa-clock"></i> 18:00 PM</p>
+                    <p class="location"><i class="fa-solid fa-location-dot"></i> Finca Mas ..., Girona</p>
+                    <a href="https://maps.google.com" target="_blank" class="map-link">Ver en el Mapa</a>
                 </div>
 
             </div>
@@ -128,13 +128,15 @@
     <section id="galeria" class="section">
         <div class="container">
             <h2>Momentos Juntos</h2>
-            <p class="section-desc">Algunos instantes de nuestra historia en imágenes</p>
             
             <div class="gallery-grid">
                 <div class="gallery-item">Foto 1</div>
                 <div class="gallery-item">Foto 2</div>
                 <div class="gallery-item">Foto 3</div>
                 <div class="gallery-item">Foto 4</div>
+                <div class="gallery-item">Foto 5</div>
+                <div class="gallery-item">Foto 6</div>
+
             </div>
         </div>
     </section>
@@ -146,35 +148,18 @@
             <p class="section-desc">
                 Que vengáis ya es un regalo para nosotros, y recordar ¡os estamos invitando!
                 <br>
-                Pero los que deseéis y, sobre todo, podáis, hablar con Noemí o Melania para hacernos un detalle ❤️
+                Pero los que deseéis hacerlo igualmente, y esté dentro de vuestras posibilidades, podéis hablar con Noemí o Melania para hacernos un detalle ❤️
             </p>
             
             <!-- Contenedor de 3 Tarjetas -->
             <div class="cards-grid">
-                
-                <!-- Tarjeta 1: Cuenta Bancaria (Oculta por defecto) -->
-                <div class="card gift-card">
-                    <div class="card-icon"><i class="fa-solid fa-piggy-bank"></i></div>
-                    <h3>Luna de Miel</h3>
-                    <p>¿Prefieres hacernos una transferencia?</p>
-                    
-                    <!-- Botón para revelar -->
-                    <button class="btn-primary" id="revealIbanBtn">Ver Número de Cuenta</button>
-                    
-                    <!-- Contenedor oculto del IBAN -->
-                    <div id="ibanContainer" class="hidden-iban">
-                        <p class="iban-text" id="ibanText">ES91 2100 0000 1234 5678 9012</p>
-                        <button class="btn-secondary" id="copyIbanBtn">Copiar IBAN</button>
-                        <span id="copyFeedback" class="feedback">¡Copiado al portapapeles!</span>
-                    </div>
-                </div>
 
                 <!-- Tarjeta 2: Noemí -->
                 <div class="card gift-card">
                     <div class="card-icon"><i class="fa-solid fa-phone"></i></div>
                     <h3>Noemí</h3>
-                    <p>Para cualquier consulta o detalle</p>
-                    <a href="tel:+34600000000" class="btn-primary contact-btn">
+                    <p>Madre de la novia</p>
+                    <a href="tel:+34616456780" class="btn-primary contact-btn">
                         <i class="fa-solid fa-phone-flip"></i> Llamar a Noemí
                     </a>
                 </div>
@@ -183,8 +168,8 @@
                 <div class="card gift-card">
                     <div class="card-icon"><i class="fa-solid fa-phone"></i></div>
                     <h3>Melania</h3>
-                    <p>Para cualquier consulta o detalle</p>
-                    <a href="tel:+34600000000" class="btn-primary contact-btn">
+                    <p>Madre del novio</p>
+                    <a href="tel:+34659608465" class="btn-primary contact-btn">
                         <i class="fa-solid fa-phone-flip"></i> Llamar a Melania
                     </a>
                 </div>
@@ -193,43 +178,44 @@
         </div>
     </section>
 
-    <!-- <iframe src="https://dusty-flamingo-e6c.notion.site/ebd//424fa535abb38069a79cd693d267d7c5" width="100%" height="600" frameborder="0" allowfullscreen /> -->
-
     <!-- Sección: RSVP (Confirmación) -->
     <section id="rsvp" class="section">
-        <form id="rsvpForm" class="rsvp-form">
-            <div class="form-group">
-                <label for="nombre">Nombre y primer Apellido</label>
-                <input type="text" id="nombre" required placeholder="Ej. María García y Acompañante">
-            </div>
-            
-            <div class="form-group">
-                <label for="asistencia">¿Nos acompañarás?</label>
-                <select id="asistencia" required>
-                    <option value="">Selecciona una opción</option>
-                    <option value="si">¡Sí, ahí estaré con ilusión!</option>
-                    <option value="no">Lo siento mucho, no podré asistir</option>
-                </select>
-            </div>
-            
-            <div class="form-group">
-                <label>Condiciones alimenticias</label>
-                <div class="checkbox-group">
-                    <label class="checkbox-label">
-                        <input type="checkbox" name="condiciones" value="Sin lactosa"> Sin lactosa
-                    </label>
-                    <label class="checkbox-label">
-                        <input type="checkbox" name="condiciones" value="Sin gluten"> Sin gluten
-                    </label>
-                    <label class="checkbox-label">
-                        <input type="checkbox" name="condiciones" value="Sin azúcar"> Sin azúcar
-                    </label>
+        <div class="container">
+        <h2>Confirmación de Asistencia</h2>
+        <p class="section-desc">Por favor, confírmanos tu asistencia antes del 1 de febrero de 2028</p>
+            <form id="rsvpForm" class="rsvp-form">
+                <div class="form-group">
+                    <label for="nombre">Nombre y primer Apellido</label>
+                    <input type="text" id="nombre" required placeholder="Ej. María García y Acompañante">
                 </div>
-            </div>
-            
-            <button type="submit" class="btn-submit">Enviar Confirmación</button>
-            <div id="formSuccess" class="form-success hidden">¡Gracias por confirmar! Hemos registrado tu respuesta.</div>
-        </form>
+                
+                <div class="form-group">
+                    <label for="asistencia">¿Nos acompañarás?</label>
+                    <select id="asistencia" required>
+                        <option value="">Selecciona una opción</option>
+                        <option value="si">¡Sí, ahí estaré con ilusión!</option>
+                        <option value="no">Lo siento mucho, no podré asistir</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Condiciones alimenticias</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="condiciones" value="Sin lactosa"> Sin lactosa
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="condiciones" value="Sin gluten"> Sin gluten
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="condiciones" value="Sin azúcar"> Sin azúcar
+                        </label>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-submit">Enviar Confirmación</button>
+                <div id="formSuccess" class="form-success hidden">¡Gracias por confirmar! Hemos registrado tu respuesta.</div>
+            </form>
         </div>
     </section>
 

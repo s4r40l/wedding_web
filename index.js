@@ -42,25 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setInterval(updateCountdown, 1000);
     updateCountdown();
 
-    // --- COPIAR IBAN ---
-    const copyBtn = document.getElementById('copyIbanBtn');
-    const ibanText = document.getElementById('ibanText');
-    const feedback = document.getElementById('copyFeedback');
-
-    if (copyBtn && ibanText) {
-        copyBtn.addEventListener('click', () => {
-            navigator.clipboard.writeText(ibanText.innerText.trim()).then(() => {
-                if (feedback) {
-                    feedback.classList.add('show');
-                    setTimeout(() => {
-                        feedback.classList.remove('show');
-                    }, 3000);
-                }
-            });
-        });
-    }
-
-    // --- FORMULARIO RSVP ---
+ // --- FORMULARIO RSVP ---
     const rsvpForm = document.getElementById('rsvpForm');
     const formSuccess = document.getElementById('formSuccess');
 
