@@ -237,7 +237,7 @@ h1, h2, h3 {
     font-size: 0.95rem;
 }
 
-/* Cards Grid (Información) */
+/* Cards Grid INFORMACIÓN */
 .cards-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -255,6 +255,10 @@ h1, h2, h3 {
     box-shadow: 0 10px 30px rgba(0,0,0,0.03);
     border: 1px solid var(--border-color);
     transition: var(--transition);
+}
+
+.information-grid {
+    grid-template-columns: repeat(2, 1fr);
 }
 
 .card:hover {
@@ -290,10 +294,6 @@ h1, h2, h3 {
     border-bottom: 1px solid currentColor;
 }
 
-#sangrado {
-    text-align: justify;
-}
-
 /* Gallery */
 #galeria h2 {
     margin-bottom: 2rem;
@@ -318,32 +318,6 @@ h1, h2, h3 {
 }
 
 /* Regalos */
-.gift-box {
-    background: var(--card-bg);
-    max-width: 500px;
-    margin: 0 auto;
-    padding: 3rem;
-    border-radius: 12px;
-    border: 1px solid var(--border-color);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
-}
-
-.gift-icon {
-    font-size: 3rem;
-    color: var(--primary-color);
-    margin-bottom: 1rem;
-}
-
-.iban-text {
-    font-family: monospace;
-    font-size: 1.3rem;
-    background: var(--bg-alt);
-    padding: 1rem;
-    border-radius: 6px;
-    margin: 1.5rem 0;
-    letter-spacing: 2px;
-    color: var(--text-color);
-}
 
 .btn-primary {
     background-color: var(--primary-color);
@@ -371,47 +345,12 @@ h1, h2, h3 {
     transition: var(--transition);
 }
 
-.feedback.show {
-    opacity: 1;
-}
-
 /* Estilos específicos para la sección interactiva de regalos */
-.hidden-iban {
-    display: none;
-    margin-top: 1.5rem;
-    animation: fadeIn 0.4s ease forwards;
-}
-
-.hidden-iban.show {
-    display: block;
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(-5px); }
-    to { opacity: 1; transform: translateY(0); }
-}
 
 .contact-btn {
     display: inline-block;
     text-decoration: none;
     margin-top: 1.5rem;
-}
-
-.btn-secondary {
-    background-color: var(--bg-alt);
-    color: var(--text-color);
-    border: 1px solid var(--border-color);
-    padding: 0.6rem 1.5rem;
-    font-size: 0.9rem;
-    font-weight: 500;
-    border-radius: 25px;
-    cursor: pointer;
-    transition: var(--transition);
-    margin-top: 0.5rem;
-}
-
-.btn-secondary:hover {
-    background-color: var(--border-color);
 }
 
 /* RSVP Form */
@@ -513,4 +452,10 @@ footer {
     color: var(--text-muted);
     border-top: 1px solid var(--border-color);
     font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+    .information-grid {
+        grid-template-columns: 1fr;
+    }
 }
