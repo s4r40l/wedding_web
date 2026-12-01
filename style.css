@@ -472,12 +472,6 @@ footer {
 }
 
 @media (max-width: 768px) {
-    .navbar {
-        position: static;
-    }
-}
-
-@media (max-width: 768px) {
 
     .navbar {
         position: relative;
