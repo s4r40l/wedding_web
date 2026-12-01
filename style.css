@@ -454,8 +454,20 @@ footer {
     font-size: 0.9rem;
 }
 
+/* MEDIA QUERYS*/
+
 @media (max-width: 768px) {
     .information-grid {
         grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        transition: transform 0.3s ease;
+    }
+
+    .navbar.hidden {
+        transform: translateY(-100%);
     }
 }
