@@ -473,10 +473,6 @@ footer {
 
 @media (max-width: 768px) {
 
-    .navbar {
-        position: relative;
-    }
-
     .menu-toggle {
         display: block;
     }
