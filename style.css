@@ -464,10 +464,6 @@ footer {
 
 @media (max-width: 768px) {
     .navbar {
-        transition: transform 0.3s ease;
-    }
-
-    .navbar.hidden {
-        transform: translateY(-100%);
+        position: static;
     }
 }
