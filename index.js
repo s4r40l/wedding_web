@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
     // --- CUENTA ATRÁS ---
-    const weddingDate = new Date('2028-03-18T16:00:00').getTime();
+    const weddingDate = new Date('2027-06-12T17:30:00').getTime();
 
     function updateCountdown() {
         const now = new Date().getTime();
