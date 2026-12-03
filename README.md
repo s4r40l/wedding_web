@@ -22,26 +22,27 @@ Aplicación web estática con backend *serverless* en Python (Flask) desplegada 
 
 ## ✨ Características Principales
 
-* **Cuenta atrás en tiempo real:** Contador dinámico hasta la fecha del enlace.
-* **Utilidad de copia de IBAN:** Botón interactivo con feedback visual para facilitar el envío de regalos/transferencias.
-* **Formulario RSVP personalizado:**
-  * Campo de **Nombre y Apellidos** (obligatorio).
-  * Selector de **Confirmación de asistencia** (`si` / `no`).
-  * Selección múltiple de **Condiciones alimenticias** (*Sin lactosa*, *Sin gluten*, *Sin azúcar*).
-* **Sincronización directa con Notion API:**
-  * Crea automáticamente una fila nueva en la base de datos de Notion si el invitado no existe.
-  * **Detección inteligente de duplicados:** Normaliza los nombres (eliminando tildes, mayúsculas y espacios extra) para buscar registros previos. Si el invitado vuelve a enviar el formulario, actualiza su fila existente (`PATCH`) en lugar de crear duplicados.
-* **Arquitectura Serverless 24/7:** Funciona de forma autónoma en Vercel sin necesidad de mantener un servidor propio ni un ordenador encendido.
+- **Cuenta atrás en tiempo real:** Contador dinámico hasta la fecha del enlace (`12 de Junio de 2027`).
+- **Secciones de invitación completas:** Historia de la pareja en formato *timeline*, información del evento (*Wedding Planner*, *Dresscode*, ceremonia y cóctel/banquete), galería de imágenes y sección de regalos.
+- **Copia rápida de Bizum e IBAN:** Botones interactivos con confirmación visual temporal (`¡Copiado!`) y respaldo para entornos locales sin HTTPS.
+- **Formulario RSVP personalizado:**
+  - Campo de **Nombre y apellidos** (obligatorio).
+  - Selector de **Confirmación de asistencia** (`si` / `no`).
+  - Selección múltiple de **Preferencias o alergias alimentarias** (*Sin gluten*, *Sin lactosa*, *Vegano*, *Vegetariano*).
+- **Sincronización directa con Notion API:**
+  - Crea automáticamente una fila nueva en la base de datos de Notion si el invitado no existe.
+  - **Detección inteligente de duplicados:** Normaliza los nombres (eliminando tildes, mayúsculas y espacios extra) para buscar registros previos. Si el invitado vuelve a enviar el formulario, actualiza su fila existente (`PATCH`) en lugar de crear duplicados.
+- **Arquitectura Serverless 24/7:** Funciona de forma autónoma en Vercel sin necesidad de mantener un servidor propio ni un ordenador encendido.
 
 ---
 
 ## 🛠 Arquitectura y Stack Tecnológico
 
-* **Frontend:** HTML5, CSS3 (diseño responsivo con variables CSS) y JavaScript (Vanilla JS con `fetch` asíncrono).
-* **Backend:** Python 3 + Flask (`api/main.py`).
-* **Cliente HTTP:** `requests` para la comunicación directa con la API REST de Notion (`Notion-Version: 2022-06-28`).
-* **Hosting y Serverless Functions:** Vercel.
-* **Almacenamiento / Gestión de Invitados:** Notion Database.
+- **Frontend:** HTML5, CSS3 (diseño responsivo con variables CSS y *media queries*) y JavaScript (Vanilla JS con `fetch` asíncrono).
+- **Backend:** Python 3 + Flask (`api/main.py`).
+- **Cliente HTTP:** `requests` para la comunicación directa con la API REST de Notion (`Notion-Version: 2022-06-28`).
+- **Hosting y Serverless Functions:** Vercel.
+- **Almacenamiento / Gestión de Invitados:** Notion Database.
 
 ### Flujo de Datos
 
@@ -65,9 +66,10 @@ Aplicación web estática con backend *serverless* en Python (Flask) desplegada 
 ```text
 ├── api/
 │   └── main.py              # Backend Flask con el endpoint /api/rsvp y lógica de Notion
-├── index.html               # Estructura principal de la web, cuenta atrás, IBAN y formulario RSVP
-├── style.css                # Estilos globales, variables de tema y diseño de formularios/checkboxes
-├── index.js                 # Lógica de cuenta atrás, copia de IBAN y envío AJAX del formulario
+├── media/                   # Imágenes de ejemplo para la galería (imagen1.jpeg .. imagen6.jpeg)
+├── index.html               # Estructura principal de la web, timeline, información, regalos y RSVP
+├── style.css                # Estilos globales, variables de tema y diseño responsivo
+├── index.js                 # Cuenta atrás, menú móvil, copia de Bizum/IBAN y envío AJAX del RSVP
 ├── requirements.txt         # Dependencias de Python (flask, requests)
 ├── vercel.json              # Configuración de rutas y rewrites para Vercel (si aplica)
 └── README.md                # Documentación del proyecto
@@ -94,7 +96,7 @@ La base de datos de Notion debe contener exactamente las siguientes propiedades 
 | --- | --- | --- | --- |
 | **`Nombre`** | `Title` (Título) | Texto libre | Nombre y apellidos del invitado. |
 | **`Estado`** | `Select` (Selección) | `Confirmado`, `No asiste` | Estado de confirmación del invitado. |
-| **`Condiciones`** | `Multi-select` (Selección múltiple) | `Sin lactosa`, `Sin gluten`, `Sin azúcar` | Alergias o intolerancias alimentarias. |
+| **`Condiciones`** | `Multi-select` (Selección múltiple) | `Sin gluten`, `Sin lactosa`, `Vegano`, `Vegetariano` | Preferencias o alergias alimentarias. |
 
 > **Nota importante:** La propiedad `Estado` debe ser de tipo **`Select`** (no `Status`), ya que el backend envía la estructura `{"select": {"name": ...}}`.
 
@@ -110,11 +112,11 @@ La base de datos de Notion debe contener exactamente las siguientes propiedades 
 1. Abre la base de datos a página completa en el navegador.
 2. Haz clic en **`•••`** → **Copy link to view** (o copia la URL de la barra de direcciones).
 3. Observa el formato de la URL:
+
 ```text
 [https://www.notion.so/](https://www.notion.so/)<workspace>/<DATABASE_ID>?v=<VIEW_ID>
 
 ```
-
 
 4. Copia **únicamente los 32 caracteres hexadecimales anteriores a `?v=**` (el `DATABASE_ID`). **No** uses los 32 caracteres posteriores a `v=`, ya que corresponden al identificador de la vista (`VIEW_ID`) y provocarán un error `404 object_not_found`.
 
@@ -122,12 +124,12 @@ La base de datos de Notion debe contener exactamente las siguientes propiedades 
 
 ## 🔐 Variables de Entorno
 
-El backend requiere las siguientes variables de entorno configuradas tanto en local (`.env`) como en el panel de **Vercel → Settings → Environment Variables** (marcadas para **Production** y **Preview**):
+El backend requiere las siguientes variables de entorno configuradas tanto en local como en el panel de **Vercel → Settings → Environment Variables** (marcadas para **Production** y **Preview**):
 
 | Variable | Descripción | Ejemplo |
 | --- | --- | --- |
 | `NOTION_TOKEN` | Secreto de la integración interna de Notion | `ntn_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx` |
-| `DATABASE_ID` | ID de 32 caracteres de la base de datos de Notion | `9439ecfbf25f4aad93ea149e94fe24ae` |
+| `DATABASE_ID` | ID de 32 caracteres de la base de datos de Notion | `xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx` |
 
 > **Seguridad:** Nunca subas tokens ni IDs reales al código fuente del repositorio. Mantén siempre los valores por defecto vacíos (`os.environ.get("NOTION_TOKEN", "")`).
 
@@ -136,14 +138,15 @@ El backend requiere las siguientes variables de entorno configuradas tanto en lo
 ## 💻 Instalación y Ejecución en Local
 
 1. **Clonar el repositorio:**
+
 ```bash
 git clone <URL_DE_TU_REPOSITORIO>
 cd <NOMBRE_DEL_PROYECTO>
 
 ```
 
-
 2. **Crear y activar un entorno virtual:**
+
 ```bash
 python -m venv venv
 # En Windows:
@@ -153,15 +156,15 @@ source venv/bin/activate
 
 ```
 
-
 3. **Instalar las dependencias:**
+
 ```bash
 pip install -r requirements.txt
 
 ```
 
-
 4. **Definir las variables de entorno en la terminal:**
+
 ```bash
 # En Linux / macOS:
 export NOTION_TOKEN="tu_token_de_notion"
@@ -173,13 +176,12 @@ $env:DATABASE_ID="tu_database_id_de_32_caracteres"
 
 ```
 
-
 5. **Arrancar el servidor Flask:**
+
 ```bash
 python api/main.py
 
 ```
-
 
 El backend quedará escuchando en `http://127.0.0.1:5000`.
 
@@ -202,20 +204,20 @@ El backend quedará escuchando en `http://127.0.0.1:5000`.
 * **Método:** `POST`
 * **Headers:** `Content-Type: application/json`
 * **Cuerpo (JSON):**
+
 ```json
 {
-  "nombre": "María García",
+  "nombre": "Carlos Ruiz",
   "asistencia": "si",
-  "menu": "Sin lactosa, Sin gluten"
+  "menu": "Sin gluten, Vegetariano"
 }
 
 ```
 
-
-
 ### Respuestas (`Responses`)
 
 * **`201 Created`** — Invitado registrado por primera vez en Notion:
+
 ```json
 {
   "status": "created",
@@ -224,8 +226,8 @@ El backend quedará escuchando en `http://127.0.0.1:5000`.
 
 ```
 
-
 * **`200 OK`** — El invitado ya existía y sus datos se han actualizado:
+
 ```json
 {
   "status": "updated",
@@ -234,8 +236,8 @@ El backend quedará escuchando en `http://127.0.0.1:5000`.
 
 ```
 
-
 * **`400 Bad Request`** — Falta el campo obligatorio `nombre`:
+
 ```json
 {
   "error": "El nombre es obligatorio"
@@ -243,8 +245,8 @@ El backend quedará escuchando en `http://127.0.0.1:5000`.
 
 ```
 
-
 * **`500 Internal Server Error`** — Faltan variables de entorno (`NOTION_TOKEN` o `DATABASE_ID`) o error inesperado:
+
 ```json
 {
   "error": "Faltan configurar NOTION_TOKEN o DATABASE_ID en el entorno"
@@ -252,8 +254,8 @@ El backend quedará escuchando en `http://127.0.0.1:5000`.
 
 ```
 
-
 * **`502 Bad Gateway`** — Error devuelto directamente por la API de Notion (permisos, ID o esquema de columnas):
+
 ```json
 {
   "error": "Error de Notion",
@@ -261,8 +263,6 @@ El backend quedará escuchando en `http://127.0.0.1:5000`.
 }
 
 ```
-
-
 
 ---
 
@@ -281,5 +281,7 @@ El backend quedará escuchando en `http://127.0.0.1:5000`.
 * Vercel no aplica cambios en variables de entorno a despliegues ya construidos; realiza siempre un **Redeploy** tras modificar `NOTION_TOKEN` o `DATABASE_ID`.
 
 
+
+```
 
 ```
