@@ -42,7 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setInterval(updateCountdown, 1000);
     updateCountdown();
 
- // --- FORMULARIO RSVP ---
+    // --- FORMULARIO RSVP ---
     const rsvpForm = document.getElementById('rsvpForm');
     const formSuccess = document.getElementById('formSuccess');
 
@@ -94,12 +94,44 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // MENÚ HAMBURGUESA CON QUERYS
+    // --- MENÚ HAMBURGUESA CON QUERYS ---
     const menuToggle = document.querySelector('.menu-toggle');
     const navLinks = document.querySelector('.nav-links');
 
-    menuToggle.addEventListener('click', () => {
-        navLinks.classList.toggle('active');
-    });
-
+    if (menuToggle && navLinks) {
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+    }
 });
+
+// --- COPIAR IBAN / BIZUM ---
+function copiarTexto(elementId, btn) {
+    const elemento = document.getElementById(elementId);
+    if (!elemento) return;
+
+    const texto = elemento.innerText.trim();
+    const contenidoOriginal = btn.innerHTML;
+
+    const mostrarConfirmacion = () => {
+        btn.innerHTML = '<i class="fa-solid fa-check"></i> ¡Copiado!';
+        setTimeout(() => {
+            btn.innerHTML = contenidoOriginal;
+        }, 2000);
+    };
+
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(texto).then(mostrarConfirmacion);
+    } else {
+        // Alternativa por si abres el HTML directamente desde archivo local (file://)
+        const textArea = document.createElement('textarea');
+        textArea.value = texto;
+        textArea.style.position = 'fixed';
+        textArea.style.left = '-9999px';
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+        mostrarConfirmacion();
+    }
+}
