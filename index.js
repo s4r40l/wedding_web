@@ -13,28 +13,6 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
     }
 
-    // Bloquea el scroll mientras el sobre está cerrado
-    document.body.classList.add("envelope-locked");
-
-    const openEnvelope = () => {
-        if (overlay.classList.contains("is-opening")) return;
-
-        overlay.classList.add("is-opening");
-        sessionStorage.setItem("weddingEnvelopeOpened", "true");
-
-        // Libera el scroll y retira el overlay al terminar el desvanecimiento
-        overlay.addEventListener(
-            "transitionend",
-            (event) => {
-                if (event.target === overlay) {
-                    overlay.classList.add("is-hidden");
-                    document.body.classList.remove("envelope-locked");
-                }
-            },
-            { once: true }
-        );
-    };
-
     overlay.addEventListener("click", openEnvelope);
     overlay.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
