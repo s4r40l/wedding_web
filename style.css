@@ -37,6 +37,9 @@ body {
 h1, h2, h3 {
     font-family: var(--font-heading);
     font-weight: 600;
+}
+
+h2 .centro {
     text-align: center;
 }
 
