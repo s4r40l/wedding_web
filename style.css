@@ -667,22 +667,6 @@ footer {
         pointer-events: none;
     }
 
-    @keyframes sealPulse {
-        0%, 100% {
-            transform: scale(1);
-        }
-        50% {
-            transform: scale(1.04);
-        }
-    }
-
-    /* Detiene el pulso al iniciar la apertura */
-    .envelope-overlay.is-opening .wax-seal {
-        animation: none;
-        transform: scale(1.22);
-        opacity: 0;
-    }
-
     /* Estado de apertura al hacer clic/toque */
     .envelope-overlay.is-opening .wax-seal {
         transform: scale(1.18);
