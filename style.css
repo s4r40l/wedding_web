@@ -478,6 +478,11 @@ footer {
     font-size: 0.9rem;
 }
 
+/* El sobre no se ve en ordenadores, solo en móviles*/
+.envelope-overlay {
+    display: none;
+}
+
 /* MEDIA QUERYS*/
 
 @media (max-width: 768px) {
@@ -547,14 +552,9 @@ footer {
     
     }
 
-    /* ==========================================
-   SOBRE INTERACTIVO (SOLO MÓVIL)
+   /* ==========================================
+   SOBRE INTERACTIVO
    ========================================== */
-.envelope-overlay {
-    display: none;
-}
-
-@media (max-width: 768px) {
     body.envelope-locked {
         overflow: hidden;
     }
@@ -611,9 +611,11 @@ footer {
     }
 
     /* Sello de lacre artesanal */
-    /* Sello de lacre artesanal */
     .wax-seal {
-        position: relative;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
         z-index: 4;
         width: 102px;
         height: 102px;
@@ -678,7 +680,7 @@ footer {
 
     /* Estado de apertura al hacer clic/toque */
     .envelope-overlay.is-opening .wax-seal {
-        transform: scale(1.18);
+        transform: translate(-50%, -50%) scale(1.18);
         opacity: 0;
     }
 
@@ -695,7 +697,4 @@ footer {
         opacity: 0;
         pointer-events: none;
     }
-
-}
-
 }
