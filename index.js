@@ -13,6 +13,39 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
     }
 
+    // Bloquea el scroll mientras el sobre está cerrado
+    document.documentElement.classList.add("envelope-locked");
+    document.body.classList.add("envelope-locked");
+
+    const openEnvelope = () => {
+        if (overlay.classList.contains("is-opening")) return;
+
+        overlay.classList.add("is-opening");
+        sessionStorage.setItem("weddingEnvelopeOpened", "true");
+
+        const unlockScroll = () => {
+            overlay.classList.add("is-hidden");
+            overlay.style.display = "none";
+            document.documentElement.classList.remove("envelope-locked");
+            document.body.classList.remove("envelope-locked");
+            document.documentElement.style.overflow = "";
+            document.body.style.overflow = "";
+        };
+
+        // Libera el scroll y retira el overlay al terminar la animación (con respaldo por temporizador)
+        overlay.addEventListener(
+            "transitionend",
+            (event) => {
+                if (event.target === overlay) {
+                    unlockScroll();
+                }
+            },
+            { once: true }
+        );
+
+        setTimeout(unlockScroll, 1250);
+    };
+
     overlay.addEventListener("click", openEnvelope);
     overlay.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
