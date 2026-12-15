@@ -630,12 +630,12 @@ footer {
         inset: 0;
         background: linear-gradient(180deg, rgba(184, 115, 51, 0.45), rgba(184, 115, 51, 0.75));
         clip-path: polygon(
-            -16% 0,
-            116% 0,
+            -12% 0,
+            112% 0,
             50% 100%,
             50% calc(100% - 2px),
-            calc(116% - 1.5px) 0,
-            calc(-16% + 1.5px) 0,
+            calc(112% - 1.5px) 0,
+            calc(-12% + 1.5px) 0,
             50% calc(100% - 2px),
             50% 100%
         );
