@@ -1,4 +1,48 @@
 document.addEventListener('DOMContentLoaded', () => {
+
+    // SOBRE
+    const overlay = document.getElementById("envelopeOverlay");
+    if (!overlay) return;
+
+    const isMobile = window.matchMedia("(max-width: 768px)").matches;
+    const alreadyOpened = sessionStorage.getItem("weddingEnvelopeOpened") === "true";
+
+    // Si es ordenador o ya se abrió en esta sesión/pestaña, no se muestra
+    if (!isMobile || alreadyOpened) {
+        overlay.classList.add("is-hidden");
+        return;
+    }
+
+    // Bloquea el scroll mientras el sobre está cerrado
+    document.body.classList.add("envelope-locked");
+
+    const openEnvelope = () => {
+        if (overlay.classList.contains("is-opening")) return;
+
+        overlay.classList.add("is-opening");
+        sessionStorage.setItem("weddingEnvelopeOpened", "true");
+
+        // Libera el scroll y retira el overlay al terminar el desvanecimiento
+        overlay.addEventListener(
+            "transitionend",
+            (event) => {
+                if (event.target === overlay) {
+                    overlay.classList.add("is-hidden");
+                    document.body.classList.remove("envelope-locked");
+                }
+            },
+            { once: true }
+        );
+    };
+
+    overlay.addEventListener("click", openEnvelope);
+    overlay.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openEnvelope();
+        }
+    });
+
     // --- CUENTA ATRÁS ---
     const weddingDate = new Date('2027-06-12T17:30:00').getTime();
 
