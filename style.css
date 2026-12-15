@@ -555,8 +555,10 @@ footer {
    /* ==========================================
    SOBRE INTERACTIVO
    ========================================== */
+    html.envelope-locked,
     body.envelope-locked {
-        overflow: hidden;
+        overflow: hidden !important;
+        height: 100%;
     }
 
     .envelope-overlay {
@@ -578,36 +580,68 @@ footer {
         display: none !important;
     }
 
+    /* Textura sutil de papel de algodón */
+    .envelope-back,
+    .envelope-flap,
+    .envelope-pocket {
+        background-image:
+            repeating-linear-gradient(
+                0deg,
+                rgba(184, 115, 51, 0.025) 0px,
+                rgba(184, 115, 51, 0.025) 1px,
+                transparent 1px,
+                transparent 4px
+            ),
+            repeating-linear-gradient(
+                90deg,
+                rgba(184, 115, 51, 0.02) 0px,
+                rgba(184, 115, 51, 0.02) 1px,
+                transparent 1px,
+                transparent 4px
+            );
+    }
+
     /* Fondo interior del sobre */
     .envelope-back {
         position: absolute;
         inset: 0;
-        background: linear-gradient(160deg, #f7f3eb 0%, #eae3d5 100%);
+        background-color: #f3ede2;
+        box-shadow: inset 0 0 60px rgba(143, 84, 32, 0.08);
     }
 
-    /* Solapa superior triangular que se abre hacia arriba */
+    /* Solapa superior triangular con filo cobrizo */
     .envelope-flap {
         position: absolute;
         top: 0;
         left: 0;
         width: 100%;
         height: 56%;
-        background: linear-gradient(180deg, #efe9dd 0%, #e4dccd 100%);
+        background-color: #ece4d5;
         clip-path: polygon(0 0, 100% 0, 50% 100%);
         transform-origin: top center;
         transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
         z-index: 3;
-        filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.08));
+        filter: drop-shadow(0 8px 16px rgba(60, 35, 10, 0.12));
+    }
+
+    /* Filete cobrizo decorativo en el borde de la solapa */
+    .envelope-flap::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(184, 115, 51, 0.35), rgba(184, 115, 51, 0.55));
+        clip-path: polygon(0 0, 100% 0, 50% 100%, 50% calc(100% - 2px), calc(100% - 2px) 0, 2px 0, 50% calc(100% - 2px), 50% 100%);
+        pointer-events: none;
     }
 
     /* Cuerpo inferior del sobre */
     .envelope-pocket {
         position: absolute;
         inset: 0;
-        background: linear-gradient(0deg, #efe8da 0%, #f6f2e9 100%);
+        background-color: #f6f1e7;
         clip-path: polygon(0 38%, 50% 62%, 100% 38%, 100% 100%, 0 100%);
         z-index: 2;
-        box-shadow: inset 0 10px 25px rgba(0, 0, 0, 0.04);
+        filter: drop-shadow(0 -4px 12px rgba(60, 35, 10, 0.06));
     }
 
     /* Sello de lacre artesanal */
@@ -678,13 +712,53 @@ footer {
         pointer-events: none;
     }
 
+    /* Texto y fecha en la parte inferior del sobre */
+    .envelope-caption {
+        position: fixed;
+        bottom: 13%;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 4;
+        text-align: center;
+        width: 85%;
+        transition: opacity 0.3s ease;
+    }
+
+    .envelope-date {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-family: var(--font-heading);
+        font-size: 1.25rem;
+        font-style: italic;
+        color: var(--primary-color);
+        letter-spacing: 3px;
+        margin-bottom: 0.45rem;
+    }
+
+    .envelope-date::before,
+    .envelope-date::after {
+        content: "";
+        display: inline-block;
+        width: 26px;
+        height: 1px;
+        background-color: var(--primary-light);
+    }
+
+    .envelope-hint {
+        font-size: 0.78rem;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: var(--text-muted);
+    }
+
     /* Estado de apertura al hacer clic/toque */
     .envelope-overlay.is-opening .wax-seal {
         transform: translate(-50%, -50%) scale(1.18);
         opacity: 0;
     }
 
-    .envelope-overlay.is-opening .envelope-hint {
+    .envelope-overlay.is-opening .envelope-caption {
         opacity: 0;
     }
 
