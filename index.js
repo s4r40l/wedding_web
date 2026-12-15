@@ -2,57 +2,56 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // SOBRE
     const overlay = document.getElementById("envelopeOverlay");
-    if (!overlay) return;
+    if (overlay) {
+        const isMobile = window.matchMedia("(max-width: 768px)").matches;
+        const alreadyOpened = sessionStorage.getItem("weddingEnvelopeOpened") === "true";
 
-    const isMobile = window.matchMedia("(max-width: 768px)").matches;
-    const alreadyOpened = sessionStorage.getItem("weddingEnvelopeOpened") === "true";
-
-    // Si es ordenador o ya se abrió en esta sesión/pestaña, no se muestra
-    if (!isMobile || alreadyOpened) {
-        overlay.classList.add("is-hidden");
-        return;
-    }
-
-    // Bloquea el scroll mientras el sobre está cerrado
-    document.documentElement.classList.add("envelope-locked");
-    document.body.classList.add("envelope-locked");
-
-    const openEnvelope = () => {
-        if (overlay.classList.contains("is-opening")) return;
-
-        overlay.classList.add("is-opening");
-        sessionStorage.setItem("weddingEnvelopeOpened", "true");
-
-        const unlockScroll = () => {
+        // Si es ordenador o ya se abrió en esta sesión/pestaña, no se muestra
+        if (!isMobile || alreadyOpened) {
             overlay.classList.add("is-hidden");
-            overlay.style.display = "none";
-            document.documentElement.classList.remove("envelope-locked");
-            document.body.classList.remove("envelope-locked");
-            document.documentElement.style.overflow = "";
-            document.body.style.overflow = "";
-        };
+        } else {
+            // Bloquea el scroll mientras el sobre está cerrado
+            document.documentElement.classList.add("envelope-locked");
+            document.body.classList.add("envelope-locked");
 
-        // Libera el scroll y retira el overlay al terminar la animación (con respaldo por temporizador)
-        overlay.addEventListener(
-            "transitionend",
-            (event) => {
-                if (event.target === overlay) {
-                    unlockScroll();
+            const openEnvelope = () => {
+                if (overlay.classList.contains("is-opening")) return;
+
+                overlay.classList.add("is-opening");
+                sessionStorage.setItem("weddingEnvelopeOpened", "true");
+
+                const unlockScroll = () => {
+                    overlay.classList.add("is-hidden");
+                    overlay.style.display = "none";
+                    document.documentElement.classList.remove("envelope-locked");
+                    document.body.classList.remove("envelope-locked");
+                    document.documentElement.style.overflow = "";
+                    document.body.style.overflow = "";
+                };
+
+                // Libera el scroll y retira el overlay al terminar la animación (con respaldo por temporizador)
+                overlay.addEventListener(
+                    "transitionend",
+                    (event) => {
+                        if (event.target === overlay) {
+                            unlockScroll();
+                        }
+                    },
+                    { once: true }
+                );
+
+                setTimeout(unlockScroll, 1250);
+            };
+
+            overlay.addEventListener("click", openEnvelope);
+            overlay.addEventListener("keydown", (e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    openEnvelope();
                 }
-            },
-            { once: true }
-        );
-
-        setTimeout(unlockScroll, 1250);
-    };
-
-    overlay.addEventListener("click", openEnvelope);
-    overlay.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            openEnvelope();
+            });
         }
-    });
+    }
 
     // --- CUENTA ATRÁS ---
     const weddingDate = new Date('2027-06-12T17:30:00').getTime();
